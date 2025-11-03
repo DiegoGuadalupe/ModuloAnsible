@@ -1,0 +1,24 @@
+---
+- name: Test web content
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Retrieve web content and write to error log on failure.
+      block:
+        - name: Retrieve web content
+          uri:
+            url: http://vagrant1
+            return_content: yes
+          register: content
+
+        - name: Imprimir contenido de la web
+          debug: var=content.content
+
+      rescue:
+        - name: Write to error file
+          lineinfile:
+            dest: files/error.log
+            line: "\n\n\n{{ content | to_nice_json }}"
+            create: yes
+...

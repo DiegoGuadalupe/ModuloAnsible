@@ -1,0 +1,25 @@
+---
+- name: Crear usuarios en los hosts del grupo servidores
+  hosts: servidores
+  vars:
+   packages:
+    - memcached
+    - mariadb-server
+  tasks:
+
+    - name: Crear usuario carlos
+      user:
+        name: carlos
+        state: present
+
+    - name: Crear usuario marta
+      user:
+        name: marta
+        state: present
+
+    - name: Instalar Redis si el swap total es mayor a 20MB
+      yum:
+       name: redis
+       state: present
+      when: ansible_swaptotal_mb > 20
+...
