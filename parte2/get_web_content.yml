@@ -2,12 +2,15 @@
 - name: Test web content
   hosts: localhost
   gather_facts: false
+  # Pongo el obtener los facts a false ya que en este caso no se usan
 
   tasks:
     - name: Retrieve web content and write to error log on failure.
-      block:
+      block: 
+     # Utilizo un block para poder manejar los errores con facilidad y que vaya al bloque rescue en caso de que los haya en vez de para la ejecucion
         - name: Retrieve web content
-          uri:
+          uri: 
+          # Llamo a vagrant1 para obtener la pagina del http y registro su contenido
             url: http://vagrant1
             return_content: yes
           register: content
@@ -17,7 +20,8 @@
 
       rescue:
         - name: Write to error file
-          lineinfile:
+          lineinfile: 
+          # Si ha habido algún fallo, se almacena el error en un archivo llamado error.log en la carpeta files, y si no existe, se crea
             dest: files/error.log
             line: "\n\n\n{{ content | to_nice_json }}"
             create: yes

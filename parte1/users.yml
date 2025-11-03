@@ -8,7 +8,8 @@
   tasks:
 
     - name: Crear usuario carlos
-      user:
+      user: 
+      # Para el modulo user defino el nombre del usuario y el estado para crearlo
         name: carlos
         state: present
 
@@ -21,5 +22,6 @@
       yum:
        name: redis
        state: present
-      when: ansible_swaptotal_mb > 20
+      when: ansible_swaptotal_mb > 20 
+      # En esta tarea, pongo el condicional para asegurar que solo se ejecuta si se cumple que el swap total sea mayor a 20MB
 ...

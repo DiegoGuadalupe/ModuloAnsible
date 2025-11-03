@@ -1,7 +1,8 @@
 ---
 - name: Configurar apache
   hosts: servidores
-  vars:
+  vars: 
+  # Defino las variables tanto del origen y destino de la configuracion como de la pagina web
     plantilla_origen: templates/vhost.conf.j2
     plantilla_destino: /etc/httpd/conf.d/vhost.conf
     web_origen: files/index.html
@@ -9,18 +10,21 @@
 
   tasks:
     - name: Instalar apache
-      dnf:
+      dnf: 
+      # Instalo apache por medio del modulo dnf
         name: httpd
         state: present
 
     - name: Arrancar apache y habilitarlo al inicio del sistema
-      service:
+      service: 
+      # Inicio el sistema apache y modifico su comportamiento para que se inicie cuando arranque el sistema
         name: httpd
         state: started
         enabled: true
 
     - name: Copiar configuracion
-      template:
+      template: 
+      # Copio la configuracion y obligo a que el estado de la tarea sea siempre change, con el fin de que siempre llame al handler
         src: "{{ plantilla_origen }}"
         dest: "{{ plantilla_destino }}"
       changed_when: true
@@ -37,7 +41,8 @@
         dest: "{{ web_destino }}/{{ ansible_hostname }}/index.html"
 
     - name: Abrir los puertos para el bypass del firewall
-      firewalld:
+      firewalld: 
+      # Abro los puertos para los servicios http y https con un bucle para poder obtener la web llamando a esos puertos
         service: "{{ item }}"
         permanent: true
         state: enabled
@@ -46,9 +51,10 @@
         - http
         - https
 
-  handlers:
+  handlers: 
+  # Defino el handler que reiniciará el servicio httpd
     - name: Restart httpd
-      service:
+      service: 
         name: httpd
         state: restarted
 ...
